@@ -441,6 +441,10 @@ figure{ margin:0; }
 .js .finder .chips:empty{ display:none; }
 
 /* ── 07. 광고 자리 ───────────────────────────────────────────────────── */
+/* 애드센스 승인 전에는 광고 자리를 화면에서 완전히 숨깁니다(박스·여백 모두 남지 않음).
+   승인 뒤 아래 .ad-slot{display:none !important;} 한 줄을 지우고,
+   HTML의 <aside class="ad-slot"> 안에 광고 코드를 넣으세요. */
+.ad-slot{ display:none !important; }
 .ad-slot{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
   min-height:110px; padding:14px;
