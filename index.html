@@ -75,7 +75,7 @@ try{
 
 <main id="main">
 
-  <!-- ── 히어로 : 대표 글 ─────────────────────────────────────────── -->
+  <!-- ── 머리글 : 두 줄로 압축 (첫 화면에서 칩과 첫 카드가 보이게) ────── -->
   <section class="hero" aria-labelledby="blog-title">
     <div class="wrap">
 
@@ -85,38 +85,27 @@ try{
           <p class="issue">글 <b id="post-count">6</b>편 · 2026년 12월</p>
         </div>
         <h1 id="blog-title">생활 기록</h1>
-        <p class="lede">겨울 살림, 생활용품, 집에서 겪는 자잘한 문제를 하나씩 정리합니다.</p>
+        <p class="lede">겨울 살림·생활용품, 사기 전에 한 번 더 확인하는 기록.</p>
       </div>
 
-      <article class="featured reveal">
-        <a class="featured-media" href="posts/winter-condensation-mold.html" aria-label="겨울 창문 결로와 곰팡이, 순서대로 막는 법 — 글 읽기">
-          <img src="images/05-window-condensation.jpg" alt="겨울 새벽, 물방울이 맺힌 창문과 창틀" width="1400" height="933" fetchpriority="high" decoding="async">
-          <span class="badge"><span class="dot" aria-hidden="true"></span>겨울 살림</span>
-        </a>
-        <div class="featured-body">
-          <p class="eyebrow">FEATURED · 이번 호의 기록</p>
-          <h2><a href="posts/winter-condensation-mold.html">겨울 창문 결로와 곰팡이, 순서대로 막는 법</a></h2>
-          <p class="dek">창문결로<span>·</span>곰팡이<span>·</span>제습제</p>
-          <p class="summary">닦아도 다음 날 또 젖는 창문, 원인은 습도 하나가 아닙니다. 환기·습기 줄이기·제습·단열 순서와 제습제 고르는 기준을 정리했습니다.</p>
-          <div class="featured-meta">
-            <time datetime="2026-12-13">2026년 12월 13일</time>
-            <span class="sep" aria-hidden="true"></span>
-            <span>약 7분</span>
-            <span class="sep" aria-hidden="true"></span>
-            <span>이미지 3장</span>
-          </div>
-          <div class="featured-actions">
-            <a class="btn btn-primary" href="posts/winter-condensation-mold.html">
-              글 읽기
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-light" href="https://momocross.com">
-              추천템 허브
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-            </a>
-          </div>
+      <!-- 필터 · 검색 : 자바스크립트가 없어도 칩이 보이도록 HTML에도 넣어 둡니다 -->
+      <div class="finder">
+        <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">6</span></button>
+          <button class="chip" type="button" data-cat="winter" aria-pressed="false">겨울 살림 <span class="n">2</span></button>
+          <button class="chip" type="button" data-cat="kitchen" aria-pressed="false">주방 살림 <span class="n">1</span></button>
+          <button class="chip" type="button" data-cat="home" aria-pressed="false">집 관리 <span class="n">2</span></button>
+          <button class="chip" type="button" data-cat="clothes" aria-pressed="false">옷 관리 <span class="n">1</span></button>
         </div>
-      </article>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="글 제목이나 낱말로 찾기" aria-label="글 검색">
+          <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p class="result" id="result" role="status" aria-live="polite"></p>
+      </div>
 
     </div>
   </section>
@@ -128,21 +117,8 @@ try{
       <div class="section-head rule-head">
         <div>
           <h2 id="posts-title">최신 글</h2>
-          <p>겨울 살림부터 생활용품까지, 하나씩 정리해 쌓아 갑니다.</p>
+          <p>결론부터, 아쉬운 점까지 — 카드의 두 줄만 읽어도 고를 수 있게 적었습니다.</p>
         </div>
-      </div>
-
-          <!-- 필터 · 검색 (스크립트가 켜져 있을 때 동작) -->
-      <div class="finder">
-        <div class="chips" id="chips" role="group" aria-label="카테고리 필터"><!-- 스크립트가 채웁니다 --></div>
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-          <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="글 제목이나 낱말로 찾기" aria-label="글 검색">
-          <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-        <p class="result" id="result" role="status" aria-live="polite"></p>
       </div>
 
       <!--
@@ -150,10 +126,11 @@ try{
         맨 위에 붙이고, href · 이미지 · 날짜 · 제목 · 요약 · data-cat / data-cat-label / data-tags 만 바꾸면 됩니다.
         (data-tags 는 검색에 걸릴 낱말입니다. 글에 없는 낱말로도 찾을 수 있게 넣어 둡니다.)
         (카테고리 칩과 검색어, 글 개수는 스크립트가 자동으로 다시 셉니다.)
+        (추천템 허브에 오른 제품은 .post-no 에 No.번호를 적습니다.)
       -->
       <div class="posts-grid" id="posts-grid">
 
-        <article class="post-card" data-cat="clothes" data-cat-label="옷 관리" data-tags="옷 관리 패딩수선 패딩구멍 수선패치 방수패치 겨울패딩 패딩관리 옷수선 겨울살림 신박템">
+        <article class="post-card reveal" data-cat="clothes" data-cat-label="옷 관리" data-tags="옷 관리 패딩수선 패딩구멍 수선패치 방수패치 겨울패딩 패딩관리 옷수선 겨울살림 신박템">
           <a class="post-media" href="posts/padding-repair-patch.html" aria-label="겨울 패딩 구멍·찢김, 바늘 없이 10초 만에 막는 법 — 글 읽기">
             <img src="images/20-padding-hole.jpg" alt="겨울 패딩 겉감이 찢어져 안쪽 충전재가 드러난 모습" width="1400" height="933" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>옷 관리</span>
@@ -165,17 +142,18 @@ try{
               <span class="sep" aria-hidden="true"></span><span>이미지 4장</span>
             </div>
             <h3 class="post-title"><a href="posts/padding-repair-patch.html">겨울 패딩 구멍·찢김, 바늘 없이 10초 만에 막는 법</a></h3>
-            <p class="post-excerpt">패딩에 난 작은 구멍을 그냥 두면 솜이 빠지고 세탁할 때 물을 먹습니다. 자가점착형·열부착형 패치의 차이와 실패 없이 붙이는 4단계, 세탁 관리법을 정리했습니다.</p>
+            <p class="post-excerpt">패치는 <b>발견한 날</b> 붙이는 게 가장 싸게 끝납니다. 자가점착형은 마찰이 많은 자리에서 가장자리가 들뜹니다.</p>
             <a class="post-more" href="posts/padding-repair-patch.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="post-card" data-cat="home" data-cat-label="집 관리" data-tags="집 관리 침구청소기 이불청소 매트리스청소 침대청소 UV살균 밀다 소파청소 패브릭청소 겨울살림 신박템">
+        <article class="post-card reveal" data-cat="home" data-cat-label="집 관리" data-tags="집 관리 침구청소기 이불청소 매트리스청소 침대청소 UV살균 밀다 소파청소 패브릭청소 겨울살림 신박템">
           <a class="post-media" href="posts/milda-uv-bed-vacuum.html" aria-label="이불 위 부스러기, 침구청소기로 어디까지 되나 — 글 읽기">
             <img src="images/16-milda-crumbs.jpg" alt="이불 위에 줄지어 흩어진 부스러기 옆으로 다가간 침구청소기" width="1400" height="933" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>집 관리</span>
+            <span class="post-no">No.006</span>
           </a>
           <div class="post-body">
             <div class="post-meta">
@@ -184,17 +162,18 @@ try{
               <span class="sep" aria-hidden="true"></span><span>이미지 4장</span>
             </div>
             <h3 class="post-title"><a href="posts/milda-uv-bed-vacuum.html">이불 위 부스러기, 침구청소기로 어디까지 되나</a></h3>
-            <p class="post-excerpt">흡입·진동·UV가 각각 무슨 일을 하는지, 얇은 홑이불이 말려들 때처럼 쓰기 전에 확인할 것, 5만 원대 밀다 클린 UV 무선 침구청소기의 값과 한계를 정리했습니다.</p>
+            <p class="post-excerpt">흡입으로 부스러기, 진동으로 천 속 먼지. <b>UV는 덤</b>이고, 얇은 이불·소파 위주라면 5만 원대도 충분합니다.</p>
             <a class="post-more" href="posts/milda-uv-bed-vacuum.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="post-card" data-cat="kitchen" data-cat-label="주방 살림" data-tags="주방 살림 후드청소 기름때 스팀청소기 스팀물걸레 에어보나 주방청소 겨울청소 신박템">
+        <article class="post-card reveal" data-cat="kitchen" data-cat-label="주방 살림" data-tags="주방 살림 후드청소 기름때 스팀청소기 스팀물걸레 에어보나 주방청소 겨울청소 신박템">
           <a class="post-media" href="posts/steam-cleaner-hood.html" aria-label="후드 기름때, 문지르지 말고 불려서 닦는 법 — 글 읽기">
             <img src="images/08-steam-hood.jpg" alt="후드 아래에 노랗게 굳어 늘어진 기름때" width="1400" height="933" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>주방 살림</span>
+            <span class="post-no">No.004</span>
           </a>
           <div class="post-body">
             <div class="post-meta">
@@ -203,17 +182,18 @@ try{
               <span class="sep" aria-hidden="true"></span><span>이미지 4장</span>
             </div>
             <h3 class="post-title"><a href="posts/steam-cleaner-hood.html">후드 기름때, 문지르지 말고 불려서 닦는 법</a></h3>
-            <p class="post-excerpt">굳은 기름은 힘으로 닦을수록 번집니다. 불리고, 밀고, 헹구는 순서와 스팀 물걸레 청소기를 고를 때 보는 기준을 정리했습니다.</p>
+            <p class="post-excerpt">굳은 기름은 문지르지 말고 <b>김으로 불려서</b> 밀면 끝. 스팀 물걸레는 유선이라 콘센트 안에서만 쓸 수 있습니다.</p>
             <a class="post-more" href="posts/steam-cleaner-hood.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="post-card" data-cat="home" data-cat-label="집 관리" data-tags="집 관리 창문청소 창문로봇 로봇청소기 유리청소 고층청소 아파트청소 베란다청소 미홀 신박템">
+        <article class="post-card reveal" data-cat="home" data-cat-label="집 관리" data-tags="집 관리 창문청소 창문로봇 로봇청소기 유리청소 고층청소 아파트청소 베란다청소 미홀 신박템">
           <a class="post-media" href="posts/window-robot-cleaner.html" aria-label="고층 창밖 유리, 로봇청소기로 닦을 때 확인할 것 — 글 읽기">
             <img src="images/12-window-dirty.jpg" alt="물때와 먼지로 뿌옇게 된 고층 아파트 창밖 유리" width="1400" height="933" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>집 관리</span>
+            <span class="post-no">No.005</span>
           </a>
           <div class="post-body">
             <div class="post-meta">
@@ -222,17 +202,18 @@ try{
               <span class="sep" aria-hidden="true"></span><span>이미지 4장</span>
             </div>
             <h3 class="post-title"><a href="posts/window-robot-cleaner.html">고층 창밖 유리, 로봇청소기로 닦을 때 확인할 것</a></h3>
-            <p class="post-excerpt">유리에 붙어 스스로 움직이는 창문 로봇. 사기 전에 재야 할 간격과 유리 상태, 안전장치와 고르는 기준을 정리했습니다.</p>
+            <p class="post-excerpt">유리와 난간 <b>간격 6~9cm</b>가 맞아야 붙습니다. 창틀 모서리와 좁은 틈은 사람 손이 필요합니다.</p>
             <a class="post-more" href="posts/window-robot-cleaner.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="post-card" data-cat="winter" data-cat-label="겨울 살림" data-tags="겨울 살림 결로 창문결로 곰팡이 제습제 환기 실내습도 단열 물먹는하마 겨울집관리">
+        <article class="post-card reveal" data-cat="winter" data-cat-label="겨울 살림" data-tags="겨울 살림 결로 창문결로 곰팡이 제습제 환기 실내습도 단열 물먹는하마 겨울집관리">
           <a class="post-media" href="posts/winter-condensation-mold.html" aria-label="겨울 창문 결로와 곰팡이, 순서대로 막는 법 — 글 읽기">
             <img src="images/05-window-condensation.jpg" alt="겨울 새벽, 물방울이 맺힌 창문과 창틀" width="1400" height="933" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>겨울 살림</span>
+            <span class="post-no">No.002</span>
           </a>
           <div class="post-body">
             <div class="post-meta">
@@ -241,17 +222,18 @@ try{
               <span class="sep" aria-hidden="true"></span><span>이미지 3장</span>
             </div>
             <h3 class="post-title"><a href="posts/winter-condensation-mold.html">겨울 창문 결로와 곰팡이, 순서대로 막는 법</a></h3>
-            <p class="post-excerpt">닦아도 다음 날 또 젖는 창문, 원인은 습도 하나가 아닙니다. 환기·습기 줄이기·제습·단열 순서와 제습제 고르는 기준을 정리했습니다.</p>
+            <p class="post-excerpt"><b>환기 → 습기 줄이기 → 제습 → 단열</b> 순서가 핵심입니다. 제습제는 그다음, 문 닫아 둔 좁은 공간용입니다.</p>
             <a class="post-more" href="posts/winter-condensation-mold.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="post-card" data-cat="winter" data-cat-label="겨울 살림" data-tags="겨울 살림 캡슐세제 제습제 가습기 실내건조 결로 건조증 생활용품 12월">
+        <article class="post-card reveal" data-cat="winter" data-cat-label="겨울 살림" data-tags="겨울 살림 캡슐세제 제습제 가습기 실내건조 결로 건조증 생활용품 12월">
           <a class="post-media" href="posts/winter-3-items.html" aria-label="12월에 다시 채운 겨울 생활용품 3가지 — 글 읽기">
             <img src="images/02-capsule.jpg" alt="손 위에 올린 캡슐세제 한 알과 빨랫감 바구니" width="1402" height="1122" loading="lazy" decoding="async">
             <span class="badge"><span class="dot" aria-hidden="true"></span>겨울 살림</span>
+            <span class="post-no">No.001~003</span>
           </a>
           <div class="post-body">
             <div class="post-meta">
@@ -260,7 +242,7 @@ try{
               <span class="sep" aria-hidden="true"></span><span>사진 4장</span>
             </div>
             <h3 class="post-title"><a href="posts/winter-3-items.html">12월에 다시 채운 겨울 생활용품 3가지</a></h3>
-            <p class="post-excerpt">빨래가 안 마르고 창문에 물이 맺히는 계절, 큰 가전 대신 쓸 생활용품 세 가지를 골라 정리했습니다.</p>
+            <p class="post-excerpt">캡슐세제·제습제·가습기로 실내건조·결로·건조증을 나눠 막습니다. 셋 다 <b>&lsquo;없으면 못 살&rsquo; 물건은 아닙니다</b>.</p>
             <a class="post-more" href="posts/winter-3-items.html">글 읽기
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </a>
@@ -289,20 +271,67 @@ try{
     </aside>
   </div>
 
-  <!-- ── 추천템 허브 배너 ────────────────────────────────────────── -->
+  <!-- ── 추천템 허브 : No.001~006 바로가기 ──────────────────────── -->
+  <section class="wrap hubmini" aria-labelledby="hubmini-title">
+    <div class="head">
+      <div>
+        <p class="eyebrow">MOMOCROSS.COM</p>
+        <h2 id="hubmini-title">영상에서 본 제품은 번호로 찾으세요</h2>
+        <p class="sub">추천템 허브에 No.001~No.006으로 정리해 두었습니다. 카드를 누르면 그 제품으로 바로 갑니다.</p>
+      </div>
+      <a class="btn btn-light btn-sm" href="https://momocross.com">
+        허브 전체 보기
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+    </div>
+    <div class="grid">
+      <a href="https://momocross.com/#no-001">
+        <span class="n">No.001</span>
+        <span class="nm">테크 캡슐세제 80개입</span>
+        <span class="pr">10,650원</span>
+      </a>
+      <a href="https://momocross.com/#no-002">
+        <span class="n">No.002</span>
+        <span class="nm">물먹는하마 슬림 리필</span>
+        <span class="pr">11,250원</span>
+      </a>
+      <a href="https://momocross.com/#no-003">
+        <span class="n">No.003</span>
+        <span class="nm">홈플래닛 가습기 4L</span>
+        <span class="pr">23,690원</span>
+      </a>
+      <a href="https://momocross.com/#no-004">
+        <span class="n">No.004</span>
+        <span class="nm">에어보나 스팀 물걸레</span>
+        <span class="pr">39,800원</span>
+      </a>
+      <a href="https://momocross.com/#no-005">
+        <span class="n">No.005</span>
+        <span class="nm">미홀 창문 로봇청소기</span>
+        <span class="pr">71,460원</span>
+      </a>
+      <a href="https://momocross.com/#no-006">
+        <span class="n">No.006</span>
+        <span class="nm">밀다 UV 침구청소기</span>
+        <span class="pr">57,900원</span>
+      </a>
+    </div>
+    <p class="sub" style="margin-top:12px">가격은 2026년 12월 13~14일에 확인한 쿠팡 판매가이며, 쿠팡 정책에 따라 달라질 수 있습니다.</p>
+  </section>
+
   <div class="wrap">
     <section class="hub-band" aria-labelledby="hub-band-title">
       <div>
-        <p class="eyebrow">MOMOCROSS.COM</p>
-        <h2 id="hub-band-title">생활용품 3종, 사기 전에 한 번 더.</h2>
-        <p>캡슐세제 · 옷장 제습제 · 가습기를 ‘이런 집에’ 기준으로 골라 정리한 추천템 허브입니다.</p>
+        <p class="eyebrow">MOMOCROSS SOFT</p>
+        <h2 id="hub-band-title">인테리어 현장에서 쓰는 프로그램도 만들고 있습니다.</h2>
+        <p>벗 ERP와 견적 앱 — 현장에서 쓰는 도구를 직접 만들고 운영합니다.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-amber" href="https://momocross.com">
-          추천템 허브 열기
+        <a class="btn btn-amber" href="https://soft.momocross.com">
+          모모크로스 소프트
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
         </a>
-        <a class="btn btn-ghost" href="https://soft.momocross.com">모모크로스 소프트</a>
+        <a class="btn btn-ghost" href="https://momocross.com">추천템 허브</a>
       </div>
     </section>
   </div>
