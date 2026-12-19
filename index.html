@@ -83,7 +83,7 @@ try{
       <div class="masthead">
         <div class="masthead-top">
           <p class="eyebrow">MOMO CROSS · BLOG</p>
-          <p class="issue">글 <b id="post-count">12</b>편 · 2026년 12월</p>
+          <p class="issue">글 <b id="post-count">13</b>편 · 2026년 12월</p>
         </div>
         <h1 id="blog-title">생활 기록</h1>
         <p class="lede">겨울 살림·생활용품, 사기 전에 한 번 더 확인하는 기록.</p>
@@ -92,10 +92,10 @@ try{
       <!-- 필터 · 검색 : 자바스크립트가 없어도 칩이 보이도록 HTML에도 넣어 둡니다 -->
       <div class="finder">
         <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
-          <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">12</span></button>
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">13</span></button>
           <button class="chip" type="button" data-cat="winter" aria-pressed="false">겨울 살림 <span class="n">3</span></button>
           <button class="chip" type="button" data-cat="kitchen" aria-pressed="false">주방 살림 <span class="n">3</span></button>
-          <button class="chip" type="button" data-cat="home" aria-pressed="false">집 관리 <span class="n">4</span></button>
+          <button class="chip" type="button" data-cat="home" aria-pressed="false">집 관리 <span class="n">5</span></button>
           <button class="chip" type="button" data-cat="clothes" aria-pressed="false">옷 관리 <span class="n">2</span></button>
         </div>
         <div class="search-box">
@@ -130,6 +130,26 @@ try{
         (추천템 허브에 오른 제품은 .post-no 에 No.번호를 적습니다.)
       -->
       <div class="posts-grid" id="posts-grid">
+
+        <article class="post-card reveal" data-cat="home" data-cat-label="집 관리" data-tags="집 관리 에어건 키보드청소 호토 HOTO 에어캡슐 책상청소 먼지제거 살림템 신박템">
+          <a class="post-media" href="posts/hoto-aircapsule.html" aria-label="키보드 틈 먼지, 입으로 불지 마세요 — 글 읽기">
+            <img src="images/67-hoto-aircapsule-hero.jpg" alt="노즐 바람으로 커피가루를 날리는 호토 무선 멀티 에어캡슐 에어건" width="1400" height="933" loading="lazy" decoding="async">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>집 관리</span>
+            <span class="post-no">No.013</span>
+          </a>
+          <div class="post-body">
+            <div class="post-meta">
+              <time datetime="2026-12-19">2026년 12월 19일</time>
+              <span class="sep" aria-hidden="true"></span><span>약 6분</span>
+              <span class="sep" aria-hidden="true"></span><span>이미지 6장</span>
+            </div>
+            <h3 class="post-title"><a href="posts/hoto-aircapsule.html">키보드 틈 먼지, 입으로 불지 마세요</a></h3>
+            <p class="post-excerpt">노즐만 바꿔 끼우면 <b>바람으로 불고 브러시 헤드로 흡입</b>합니다. 다만 <b>작동음 약 75dB, 고출력 약 10분, 물세척 불가</b>.</p>
+            <a class="post-more" href="posts/hoto-aircapsule.html">글 읽기
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
 
         <article class="post-card reveal" data-cat="winter" data-cat-label="겨울 살림" data-tags="겨울 살림 전기히터 세라믹히터 온기로 신일전자 보조난방 발끝냉증 겨울가전 난방 살림템 신박템">
           <a class="post-media" href="posts/shinil-ongiro-heater.html" aria-label="발끝이 시린 방, 연탄 닮은 세라믹 히터 — 글 읽기">
@@ -392,13 +412,13 @@ try{
     </aside>
   </div>
 
-  <!-- ── 추천템 허브 : No.001~012 바로가기 ──────────────────────── -->
+  <!-- ── 추천템 허브 : No.001~013 바로가기 ──────────────────────── -->
   <section class="wrap hubmini" aria-labelledby="hubmini-title">
     <div class="head">
       <div>
         <p class="eyebrow">MOMOCROSS.COM</p>
         <h2 id="hubmini-title">영상에서 본 제품은 번호로 찾으세요</h2>
-        <p class="sub">추천템 허브에 No.001~No.012까지 정리해 두었습니다. 카드를 누르면 그 제품으로 바로 갑니다.</p>
+        <p class="sub">추천템 허브에 No.001~No.013까지 정리해 두었습니다. 카드를 누르면 그 제품으로 바로 갑니다.</p>
       </div>
       <a class="btn btn-light btn-sm" href="https://momocross.com">
         허브 전체 보기
@@ -464,6 +484,11 @@ try{
       <a href="https://momocross.com/#no-012">
         <span class="n">No.012</span>
         <span class="nm">신일 온기로 세라믹 히터</span>
+        <span class="pr">실시간 확인</span>
+      </a>
+      <a href="https://momocross.com/#no-013">
+        <span class="n">No.013</span>
+        <span class="nm">호토 에어캡슐 에어건</span>
         <span class="pr">실시간 확인</span>
       </a>
     </div>
